@@ -53,8 +53,9 @@ class OrdersTable
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
                         'pending'   => 'warning',
-                        'paid'      => 'success',
-                        'shipped'   => 'info',
+                        'paid'      => 'info',
+                        'shipped'   => 'primary',
+                        'completed' => 'success',
                         'cancelled' => 'danger',
                         default     => 'gray',
                     })

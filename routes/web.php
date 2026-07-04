@@ -45,7 +45,32 @@ Route::get('/product/{slug}', function ($slug) {
 
     $isWishlisted = auth()->check() ? $product->isWishlistedBy(auth()->id()) : false;
 
-    return view('product', compact('product', 'isWishlisted'));
+    // Produk terkait: kategori sama, urutkan dari yang paling laris
+    $relatedProducts = Product::with('category')
+        ->where('is_archived', false)
+        ->where('id', '!=', $product->id)
+        ->where('category_id', $product->category_id)
+        ->withCount('orderItems')
+        ->orderByDesc('order_items_count')
+        ->take(4)
+        ->get();
+
+    // Fallback: kalau produk kategori sama kurang dari 4, lengkapi dengan produk random dari kategori lain
+    if ($relatedProducts->count() < 4) {
+        $excludeIds = $relatedProducts->pluck('id')->push($product->id);
+        $fillCount = 4 - $relatedProducts->count();
+
+        $fallbackProducts = Product::with('category')
+            ->where('is_archived', false)
+            ->whereNotIn('id', $excludeIds)
+            ->inRandomOrder()
+            ->take($fillCount)
+            ->get();
+
+        $relatedProducts = $relatedProducts->concat($fallbackProducts);
+    }
+
+    return view('product', compact('product', 'isWishlisted', 'relatedProducts'));
 })->name('product.detail');
 
 // 3. Route Cart
@@ -84,9 +109,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
 });
 
-// Lookbook (galeri visual statis)
+// Lookbook (galeri visual dari database)
 Route::get('/lookbook', function () {
-    return view('lookbook');
+    $images = \App\Models\LookbookImage::where('is_active', true)
+        ->orderBy('sort_order')
+        ->get();
+
+    return view('lookbook', compact('images'));
 })->name('lookbook');
 
 // Archive (produk lama/tidak dijual lagi)

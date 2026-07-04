@@ -346,6 +346,37 @@
         </div>
         <!-- ============= END RATING & REVIEW SECTION ============= -->
 
+        <!-- ================= PRODUK TERKAIT SECTION ================= -->
+        @if($relatedProducts->count() > 0)
+        <div class="mt-16 border-t border-espresso/10 pt-12">
+            <h2 class="text-2xl font-serif text-espresso mb-8">Kamu Mungkin Juga Suka</h2>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6">
+                @foreach($relatedProducts as $related)
+                <a href="{{ route('product.detail', $related->slug) }}" class="group cursor-pointer block">
+                    <div class="bg-parchment-dim aspect-[3/4] relative overflow-hidden mb-4 border border-espresso/10">
+                        @if($related->image)
+                            <img src="{{ asset('storage/' . $related->image) }}" alt="{{ $related->name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                        @else
+                            <div class="w-full h-full flex items-center justify-center text-espresso-soft text-[11px] font-mono">No Image</div>
+                        @endif
+
+                        @if($related->category)
+                            <div class="absolute top-4 left-4 bg-parchment text-espresso text-[11px] font-mono tracking-[0.08em] uppercase px-3 py-1 border border-espresso/20">
+                                {{ $related->category->name }}
+                            </div>
+                        @endif
+                    </div>
+
+                    <h3 class="text-base font-serif mb-1 text-espresso group-hover:text-leather transition duration-500">{{ $related->name }}</h3>
+                    <p class="text-[13px] font-sans text-stone-soft">Rp {{ number_format($related->price, 0, ',', '.') }}</p>
+                </a>
+                @endforeach
+            </div>
+        </div>
+        @endif
+        <!-- ============= END PRODUK TERKAIT SECTION ============= -->
+
     </main>
 
 </body>

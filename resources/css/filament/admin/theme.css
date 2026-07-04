@@ -1,0 +1,193 @@
+@import '/vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament';
+@source '../../../../resources/views/filament';
+
+:root {
+    --heritage-parchment: #1F2A44;
+    --heritage-parchment-dim: #28344F;
+    --heritage-espresso: #F2EDE6;
+    --heritage-leather: #B8975A;
+    --heritage-stone-soft: #B7B2A9;
+
+    /* Warna khusus untuk kotak input & tabel */
+    --heritage-broken-white: #F5F1E9;
+    --heritage-text-dark: #3D2B1F;
+}
+
+/* Background utama halaman */
+body,
+.fi-body,
+.fi-main,
+.fi-main-ctn,
+.fi-page {
+    background-color: var(--heritage-parchment) !important;
+}
+
+/* Topbar/header atas (tempat logo & avatar) */
+.fi-topbar,
+.fi-topbar nav {
+    background-color: var(--heritage-parchment) !important;
+    border-color: rgba(242, 237, 230, 0.1) !important;
+}
+
+/* Sidebar kiri */
+.fi-sidebar,
+.fi-sidebar-nav {
+    background-color: var(--heritage-parchment) !important;
+}
+
+/* Card/panel section (welcome card, stats widget, modal) tetap gelap */
+.fi-section,
+.fi-section-content-ctn,
+.fi-wi-stats-overview-stat,
+.fi-modal-window,
+.fi-dropdown-panel {
+    background-color: var(--heritage-parchment-dim) !important;
+    border-color: rgba(242, 237, 230, 0.1) !important;
+}
+
+/* Teks utama (heading, sidebar label) tetap espresso terang di atas background gelap */
+.fi-sidebar-nav-item-label,
+.fi-sidebar-group-label,
+h1, h2, h3,
+.fi-header-heading,
+.fi-wi-stats-overview-stat-value,
+.fi-section-header-heading,
+.fi-breadcrumbs-item,
+.fi-breadcrumbs-item-label {
+    color: var(--heritage-espresso) !important;
+}
+
+/* Teks sekunder */
+.fi-wi-stats-overview-stat-description {
+    color: var(--heritage-stone-soft) !important;
+}
+
+/* Label field form (Nama Customer, Email, Status, dsb) tetap terang di atas bg gelap */
+.fi-fo-field-wrp-label,
+label {
+    color: var(--heritage-espresso) !important;
+}
+
+/* ===== KOTAK INPUT & TABEL: broken white dengan teks espresso gelap ===== */
+
+/* Kotak input, textarea, select — background broken white, teks gelap */
+.fi-input-wrp,
+.fi-input,
+.fi-textarea,
+.fi-select-input,
+input,
+textarea,
+select {
+    background-color: var(--heritage-broken-white) !important;
+    color: var(--heritage-text-dark) !important;
+    border-color: rgba(61, 43, 31, 0.2) !important;
+}
+
+/* Placeholder sedikit lebih pudar dari teks utama */
+.fi-input::placeholder,
+.fi-textarea::placeholder,
+input::placeholder,
+textarea::placeholder {
+    color: rgba(61, 43, 31, 0.5) !important;
+}
+
+/* Tabel: container & baris jadi broken white, teks gelap */
+.fi-ta-ctn,
+.fi-ta-table,
+.fi-ta-row {
+    background-color: var(--heritage-broken-white) !important;
+}
+
+.fi-ta-text,
+.fi-ta-cell {
+    color: var(--heritage-text-dark) !important;
+}
+
+/* Header tabel (Nama Kategori, Slug, dsb) */
+.fi-ta-header-cell,
+.fi-ta-header-cell-label {
+    background-color: var(--heritage-broken-white) !important;
+    color: var(--heritage-text-dark) !important;
+}
+
+/* Border antar baris tabel supaya tetap terlihat rapi di atas broken white */
+.fi-ta-row {
+    border-color: rgba(61, 43, 31, 0.1) !important;
+}
+
+/* Dropdown/select opsi versi Choices.js (kalau ada dipakai di tempat lain) */
+.choices__list--dropdown,
+.choices__list[aria-expanded] {
+    background-color: var(--heritage-broken-white) !important;
+    border-color: rgba(61, 43, 31, 0.2) !important;
+}
+
+.choices__list--dropdown .choices__item,
+.choices__list--dropdown .choices__item--choice,
+.choices__list--dropdown .choices__item--selectable {
+    background-color: var(--heritage-broken-white) !important;
+    color: var(--heritage-text-dark) !important;
+}
+
+.choices__list--dropdown .choices__item--selectable.is-highlighted,
+.choices__list--dropdown .choices__item.is-highlighted {
+    background-color: rgba(184, 151, 90, 0.2) !important;
+    color: var(--heritage-text-dark) !important;
+}
+
+.choices__list--dropdown .choices__item.is-selected {
+    background-color: var(--heritage-leather) !important;
+    color: var(--heritage-broken-white) !important;
+}
+
+/* Fallback: dropdown pakai role listbox/option (pola umum komponen modern) */
+[role="listbox"],
+.fi-dropdown-list {
+    background-color: var(--heritage-broken-white) !important;
+}
+
+[role="option"],
+.fi-dropdown-list-item {
+    background-color: var(--heritage-broken-white) !important;
+    color: var(--heritage-text-dark) !important;
+}
+
+[role="option"]:hover,
+[role="option"][data-focus],
+.fi-dropdown-list-item:hover {
+    background-color: rgba(184, 151, 90, 0.2) !important;
+    color: var(--heritage-text-dark) !important;
+}
+
+[role="option"] *,
+.fi-dropdown-list-item * {
+    color: inherit !important;
+}
+
+/* Icon di dalam input (misal icon X clear select) */
+.fi-icon-btn svg {
+    color: var(--heritage-text-dark) !important;
+    opacity: 0.6;
+}
+
+/* ===== Override khusus dropdown Select Filament v4 (fi-select-input-dropdown) =====
+   Ini yang paling penting: dropdown Select pakai .fi-dropdown-panel dengan id unik
+   fi-select-input-dropdown-xxx, jadi perlu override yang lebih spesifik supaya
+   menang dari rule .fi-dropdown-panel yang gelap di atas. */
+.fi-dropdown-panel[id^="fi-select-input-dropdown"] {
+    background-color: var(--heritage-broken-white) !important;
+}
+
+.fi-dropdown-panel[id^="fi-select-input-dropdown"] * {
+    color: var(--heritage-text-dark) !important;
+    background-color: var(--heritage-broken-white) !important;
+}
+
+.fi-dropdown-panel[id^="fi-select-input-dropdown"] [aria-selected="true"],
+.fi-dropdown-panel[id^="fi-select-input-dropdown"] li:hover,
+.fi-dropdown-panel[id^="fi-select-input-dropdown"] button:hover {
+    background-color: rgba(184, 151, 90, 0.25) !important;
+    color: var(--heritage-text-dark) !important;
+}

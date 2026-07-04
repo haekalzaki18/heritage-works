@@ -18,6 +18,8 @@ class OrderResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShoppingBag;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Pesanan';
+
     public static function form(Schema $schema): Schema
     {
         return OrderForm::configure($schema);

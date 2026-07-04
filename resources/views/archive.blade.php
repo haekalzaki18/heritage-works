@@ -66,7 +66,6 @@
             </nav>
 
             <div class="flex items-center gap-6 text-[13px]">
-                <a href="#" class="text-stone-soft hover:text-espresso transition">Search</a>
                 <a href="{{ route('cart.index') }}" class="text-stone-soft hover:text-espresso transition">Cart</a>
 
                 @auth

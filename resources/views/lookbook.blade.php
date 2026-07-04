@@ -66,7 +66,6 @@
             </nav>
 
             <div class="flex items-center gap-6 text-[13px]">
-                <a href="#" class="text-stone-soft hover:text-espresso transition">Search</a>
                 <a href="{{ route('cart.index') }}" class="text-stone-soft hover:text-espresso transition">Cart</a>
 
                 @auth
@@ -99,27 +98,24 @@
             Kurasi visual gaya HeritageWorks — inspirasi padu padan dari koleksi terbaru kami.
         </p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Ganti src di bawah dengan foto editorial kamu sendiri -->
-            <div class="bg-parchment-dim aspect-[3/4] overflow-hidden border border-espresso/10 md:row-span-2 md:aspect-auto">
-                <img src="{{ asset('images/lookbook/look-1.jpg') }}" alt="Look 1" class="w-full h-full object-cover">
+        @if($images->count() > 0)
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                @foreach($images as $index => $lookbookImage)
+                    <div class="bg-parchment-dim overflow-hidden border border-espresso/10 {{ $index % 5 === 0 ? 'md:row-span-2 aspect-[3/4]' : 'aspect-[4/3]' }}">
+                        <img src="{{ asset('storage/' . $lookbookImage->image) }}"
+                             alt="{{ $lookbookImage->caption ?? 'Lookbook HeritageWorks' }}"
+                             class="w-full h-full object-cover">
+                    </div>
+                    @if($lookbookImage->caption)
+                        <p class="hidden">{{ $lookbookImage->caption }}</p>
+                    @endif
+                @endforeach
             </div>
-            <div class="bg-parchment-dim aspect-[4/3] overflow-hidden border border-espresso/10">
-                <img src="{{ asset('images/lookbook/look-2.jpg') }}" alt="Look 2" class="w-full h-full object-cover">
+        @else
+            <div class="py-16 text-center text-stone-soft font-mono text-sm border border-espresso/20">
+                Belum ada foto lookbook yang ditambahkan.
             </div>
-            <div class="bg-parchment-dim aspect-[4/3] overflow-hidden border border-espresso/10">
-                <img src="{{ asset('images/lookbook/look-3.jpg') }}" alt="Look 3" class="w-full h-full object-cover">
-            </div>
-            <div class="bg-parchment-dim aspect-[3/4] overflow-hidden border border-espresso/10">
-                <img src="{{ asset('images/lookbook/look-4.jpg') }}" alt="Look 4" class="w-full h-full object-cover">
-            </div>
-            <div class="bg-parchment-dim aspect-[3/4] overflow-hidden border border-espresso/10">
-                <img src="{{ asset('images/lookbook/look-5.jpg') }}" alt="Look 5" class="w-full h-full object-cover">
-            </div>
-            <div class="bg-parchment-dim aspect-[16/9] overflow-hidden border border-espresso/10 md:col-span-2">
-                <img src="{{ asset('images/lookbook/look-6.jpg') }}" alt="Look 6" class="w-full h-full object-cover">
-            </div>
-        </div>
+        @endif
     </div>
 
 </body>

@@ -68,7 +68,6 @@
             </nav>
 
             <div class="flex items-center gap-6 text-[13px]">
-                <a href="#" class="text-stone-soft hover:text-espresso transition">Search</a>
                 <a href="{{ route('cart.index') }}" class="text-stone-soft hover:text-espresso transition">Cart</a>
                 <span class="text-espresso">Hi, {{ Auth::user()->name }}</span>
                 <form action="{{ route('logout') }}" method="POST" class="inline">
@@ -194,6 +193,11 @@
                     <h2 class="text-xl font-serif text-espresso mb-6">Riwayat Pesanan</h2>
 
                     @forelse($orders as $order)
+                        @php
+                            $stepOrder = ['pending', 'paid', 'shipped', 'completed'];
+                            $stepLabels = ['Pending', 'Dibayar', 'Dikirim', 'Selesai'];
+                            $currentIndex = array_search($order->status, $stepOrder);
+                        @endphp
                         <div class="border border-espresso/10 bg-parchment-dim mb-4">
                             <div class="flex flex-wrap justify-between items-center gap-2 px-6 py-4 border-b border-espresso/10">
                                 <div>
@@ -203,10 +207,12 @@
                                 <span class="font-mono text-[11px] uppercase tracking-widest px-3 py-1 border
                                     {{ $order->status === 'paid' ? 'border-leather text-leather' :
                                        ($order->status === 'shipped' ? 'border-espresso text-espresso' :
-                                       ($order->status === 'cancelled' ? 'border-red-800 text-red-800' : 'border-stone-soft text-stone-soft')) }}">
+                                       ($order->status === 'completed' ? 'border-green-700 text-green-700' :
+                                       ($order->status === 'cancelled' ? 'border-red-800 text-red-800' : 'border-stone-soft text-stone-soft'))) }}">
                                     {{ \App\Models\Order::STATUSES[$order->status] ?? $order->status }}
                                 </span>
                             </div>
+
                             <div class="px-6 py-4 flex flex-col gap-2">
                                 @foreach($order->items as $item)
                                     <div class="flex justify-between text-sm text-stone-soft">
@@ -221,6 +227,39 @@
                                     </div>
                                 @endforeach
                             </div>
+
+                            <!-- ORDER TRACKER / STEPPER -->
+                            @if($order->status === 'cancelled')
+                                <div class="px-6 py-4 border-t border-espresso/10">
+                                    <div class="flex items-center gap-2 text-red-800 font-mono text-xs uppercase tracking-widest">
+                                        <span>&#10005;</span> Pesanan Dibatalkan
+                                    </div>
+                                </div>
+                            @else
+                                <div class="px-6 py-6 border-t border-espresso/10">
+                                    <div class="flex items-start">
+                                        @foreach($stepLabels as $index => $label)
+                                            <div class="flex items-center {{ $index < count($stepLabels) - 1 ? 'flex-1' : '' }}">
+                                                <div class="flex flex-col items-center">
+                                                    <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono font-bold shrink-0
+                                                        {{ $currentIndex !== false && $index <= $currentIndex ? 'bg-leather text-parchment' : 'bg-espresso/10 text-espresso/40' }}">
+                                                        {{ $index + 1 }}
+                                                    </div>
+                                                    <span class="text-[10px] font-mono uppercase tracking-widest mt-2 whitespace-nowrap
+                                                        {{ $currentIndex !== false && $index <= $currentIndex ? 'text-espresso' : 'text-espresso/40' }}">
+                                                        {{ $label }}
+                                                    </span>
+                                                </div>
+                                                @if($index < count($stepLabels) - 1)
+                                                    <div class="flex-1 h-[2px] mx-2 mb-5
+                                                        {{ $currentIndex !== false && $index < $currentIndex ? 'bg-leather' : 'bg-espresso/10' }}"></div>
+                                                @endif
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endif
+
                             <div class="px-6 py-4 border-t border-espresso/10 flex justify-between items-center">
                                 <span class="font-mono text-[11px] text-espresso/50 uppercase tracking-widest">Total</span>
                                 <span class="text-leather font-sans text-lg">Rp {{ number_format($order->total_amount, 0, ',', '.') }}</span>
